@@ -1,0 +1,16 @@
+manifest:
+  version: 0.13
+
+  projects:
+    - name: zephyr
+      revision: v4.3.0
+      url: https://github.com/zephyrproject-rtos/zephyr
+      import:
+        path-prefix: deps
+        name-allowlist:
+          - cmsis_6
+          - hal_nordic
+    - name: zpp_lib
+      url: https://github.com/AdvEmbSof/zpp_lib.git
+      revision: main
+      path: deps/zpp_lib
