@@ -1,3 +1,4 @@
 "zpp_lib":"/home/david/dev/MA_EmbReal/deps/zpp_lib":"/home/david/dev/MA_EmbReal/deps/zpp_lib/zephyr"
 "cmsis_6":"/home/david/dev/MA_EmbReal/deps/modules/hal/cmsis_6":"${ZEPHYR_CMSIS_6_CMAKE_DIR}"
 "hal_nordic":"/home/david/dev/MA_EmbReal/deps/modules/hal/nordic":"${ZEPHYR_HAL_NORDIC_CMAKE_DIR}"
+"segger":"/home/david/dev/MA_EmbReal/deps/modules/debug/segger":"${ZEPHYR_SEGGER_CMAKE_DIR}"

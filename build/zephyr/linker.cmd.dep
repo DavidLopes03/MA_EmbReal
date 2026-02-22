@@ -71,6 +71,7 @@ linker.cmd: \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/kobject-rom.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/cplusplus-rom.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-ram-sections.ld \
+ /home/david/dev/MA_EmbReal/deps/zephyr/include/../modules/segger/segger_rtt.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/../arch/common/ramfunc.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-ramfunc-section.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-rwdata.ld \

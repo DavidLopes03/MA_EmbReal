@@ -1,3 +1,4 @@
+/home/david/dev/MA_EmbReal/blinky/Kconfig
 /home/david/dev/MA_EmbReal/build/Kconfig/Kconfig.dts
 /home/david/dev/MA_EmbReal/build/Kconfig/Kconfig.modules
 /home/david/dev/MA_EmbReal/build/Kconfig/arch/Kconfig
@@ -7,7 +8,6 @@
 /home/david/dev/MA_EmbReal/build/Kconfig/soc/Kconfig
 /home/david/dev/MA_EmbReal/build/Kconfig/soc/Kconfig.defconfig
 /home/david/dev/MA_EmbReal/build/Kconfig/soc/Kconfig.soc
-/home/david/dev/MA_EmbReal/deps/zephyr/Kconfig
 /home/david/dev/MA_EmbReal/deps/zephyr/Kconfig.constants
 /home/david/dev/MA_EmbReal/deps/zephyr/Kconfig.zephyr
 /home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig

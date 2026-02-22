@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch nrf5340dk",
+            "device": "nRF5340_xxAA_app",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "request": "launch",
+            "type": "cortex-debug",
+            "runToEntryPoint": "main",
+            "servertype": "jlink",
+            "interface": "swd",
+            "gdbPath": "/home/david/zephyr-sdk-0.17.0/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "rtos": "/opt/SEGGER/JLink/GDBServer/RTOSPlugin_Zephyr.so"
+        },
+        {
+            "name": "Attach nrf5340dk",
+            "device": "nRF5340_xxAA_app",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "request": "attach",
+            "type": "cortex-debug",
+            "servertype": "jlink",
+            "interface": "swd",
+            "gdbPath": "/home/david/zephyr-sdk-0.17.0/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+            "rtos": "/opt/SEGGER/JLink/GDBServer/RTOSPlugin_Zephyr.so"
+        }
+    ]
+}

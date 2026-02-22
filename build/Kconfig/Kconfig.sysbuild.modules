@@ -7,3 +7,6 @@ config ZEPHYR_CMSIS_6_MODULE
 config ZEPHYR_HAL_NORDIC_MODULE
    bool
    default y
+config ZEPHYR_SEGGER_MODULE
+   bool
+   default y

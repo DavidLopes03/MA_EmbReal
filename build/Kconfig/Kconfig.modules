@@ -19,3 +19,9 @@ config ZEPHYR_HAL_NORDIC_MODULE
 config ZEPHYR_HAL_NORDIC_MODULE_BLOBS
 	bool
 endmenu
+menu "segger (/home/david/dev/MA_EmbReal/deps/modules/debug/segger)"
+osource "$(ZEPHYR_SEGGER_KCONFIG)"
+config ZEPHYR_SEGGER_MODULE
+	bool
+	default y
+endmenu

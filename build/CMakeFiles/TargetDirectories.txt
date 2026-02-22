@@ -160,6 +160,8 @@
 /home/david/dev/MA_EmbReal/build/zephyr/subsys/testsuite/CMakeFiles/rebuild_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/subsys/tracing/CMakeFiles/edit_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/subsys/tracing/CMakeFiles/rebuild_cache.dir
+/home/david/dev/MA_EmbReal/build/zephyr/subsys/tracing/sysview/CMakeFiles/edit_cache.dir
+/home/david/dev/MA_EmbReal/build/zephyr/subsys/tracing/sysview/CMakeFiles/rebuild_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/subsys/usb/CMakeFiles/edit_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/subsys/usb/CMakeFiles/rebuild_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/drivers/CMakeFiles/edit_cache.dir
@@ -220,6 +222,9 @@
 /home/david/dev/MA_EmbReal/build/modules/hal_nordic/nrfx/CMakeFiles/nrfx.dir
 /home/david/dev/MA_EmbReal/build/modules/hal_nordic/nrfx/CMakeFiles/edit_cache.dir
 /home/david/dev/MA_EmbReal/build/modules/hal_nordic/nrfx/CMakeFiles/rebuild_cache.dir
+/home/david/dev/MA_EmbReal/build/modules/segger/CMakeFiles/modules__segger.dir
+/home/david/dev/MA_EmbReal/build/modules/segger/CMakeFiles/edit_cache.dir
+/home/david/dev/MA_EmbReal/build/modules/segger/CMakeFiles/rebuild_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/kernel/CMakeFiles/kernel.dir
 /home/david/dev/MA_EmbReal/build/zephyr/kernel/CMakeFiles/edit_cache.dir
 /home/david/dev/MA_EmbReal/build/zephyr/kernel/CMakeFiles/rebuild_cache.dir
