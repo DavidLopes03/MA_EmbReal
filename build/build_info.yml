@@ -1,7 +1,7 @@
 cmake:
   application:
-    configuration-dir: '/home/david/dev/MA_EmbReal/blinky'
-    source-dir: '/home/david/dev/MA_EmbReal/blinky'
+    configuration-dir: '/home/david/dev/MA_EmbReal/semaphores'
+    source-dir: '/home/david/dev/MA_EmbReal/semaphores'
   board:
     name: 'nrf5340dk'
     path:
@@ -13,6 +13,7 @@ cmake:
      - '/home/david/dev/MA_EmbReal/deps/zephyr/dts/bindings'
     files:
      - '/home/david/dev/MA_EmbReal/deps/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp.dts'
+     - '/home/david/dev/MA_EmbReal/semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay'
     include-dirs:
      - '/home/david/dev/MA_EmbReal/deps/zephyr/include'
      - '/home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr'
@@ -28,12 +29,14 @@ cmake:
      - '/home/david/dev/MA_EmbReal/deps/zephyr/dts/arm'
      - '/home/david/dev/MA_EmbReal/deps/zephyr/dts/arc'
      - '/home/david/dev/MA_EmbReal/deps/zephyr/dts'
+    user-files:
+     - '/home/david/dev/MA_EmbReal/semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay'
   kconfig:
     files:
      - '/home/david/dev/MA_EmbReal/deps/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp_defconfig'
-     - '/home/david/dev/MA_EmbReal/blinky/prj.conf'
+     - '/home/david/dev/MA_EmbReal/semaphores/prj.conf'
     user-files:
-     - '/home/david/dev/MA_EmbReal/blinky/prj.conf'
+     - '/home/david/dev/MA_EmbReal/semaphores/prj.conf'
   toolchain:
     name: 'zephyr'
     path: '/home/david/zephyr-sdk-0.17.0'
@@ -45,6 +48,6 @@ cmake:
     zephyr-base: '/home/david/dev/MA_EmbReal/deps/zephyr'
 version: '0.1.0'
 west:
-  command: '/home/david/dev/MA_EmbReal/.venv/bin/west build -p always -b nrf5340dk/nrf5340/cpuapp blinky'
+  command: '/home/david/dev/MA_EmbReal/.venv/bin/west build -b nrf5340dk/nrf5340/cpuapp semaphores --pristine'
   topdir: '/home/david/dev/MA_EmbReal'
   version: '1.5.0'

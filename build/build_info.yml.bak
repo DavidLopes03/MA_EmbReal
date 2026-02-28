@@ -1,5 +1,5 @@
 west:
-  command: /home/david/dev/MA_EmbReal/.venv/bin/west build -p always -b nrf5340dk/nrf5340/cpuapp
-    blinky
+  command: /home/david/dev/MA_EmbReal/.venv/bin/west build -b nrf5340dk/nrf5340/cpuapp
+    semaphores --pristine
   topdir: /home/david/dev/MA_EmbReal
   version: 1.5.0

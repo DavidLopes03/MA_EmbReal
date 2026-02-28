@@ -1413,4 +1413,13 @@ zephyr_udc0: &usbd {
 # 40 "/home/david/dev/MA_EmbReal/deps/zephyr/dts/vendor/nordic/nrf5340_cpuapp_partition.dtsi" 2 3 4
 # 37 "/home/david/dev/MA_EmbReal/deps/zephyr/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp.dts" 2
 # 0 "<command-line>" 2
+# 1 "/home/david/dev/MA_EmbReal/semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay" 1
+&i2c1 {
+    status = "okay";
+    bme280@77 {
+        compatible = "bosch,bme280";
+        reg = <0x77>;
+    };
+};
+# 0 "<command-line>" 2
 # 1 "/home/david/dev/MA_EmbReal/deps/zephyr/misc/empty_file.c"

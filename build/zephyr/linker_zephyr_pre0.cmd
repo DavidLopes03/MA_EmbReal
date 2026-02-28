@@ -62,6 +62,16 @@ KEEP(*(.gnu.linkonce.irq_vector_table*))
     text :
  {
  __text_region_start = .;
+ _kobject_text_area_start = .;
+ *(".kobject_data.literal*")
+ *(".kobject_data.text*")
+ _kobject_text_area_end = .;
+ _kobject_text_area_used = _kobject_text_area_end - _kobject_text_area_start;
+ . = MAX(., _kobject_text_area_start + 256);
+ ASSERT(
+  256 >= _kobject_text_area_used,
+"Reserved space for kobject text area is too small. Please change CONFIG_KOBJECT_TEXT_AREA to a larger number."
+  );
  *(.text)
  *(".text.*")
  *(".TEXT.*")
@@ -70,10 +80,6 @@ KEEP(*(.gnu.linkonce.irq_vector_table*))
  . = ALIGN(4);
  } > FLASH
  __text_region_end = .;
- .ARM.extab :
- {
- *(.ARM.extab* .gnu.linkonce.armextab.*)
- } > FLASH
  .ARM.exidx :
  {
  __exidx_start = .;
@@ -103,6 +109,7 @@ KEEP(*(.gnu.linkonce.irq_vector_table*))
   KEEP(*(SORT(.z_init_*)))
  }
  ASSERT(SIZEOF(initlevel_error) == 0, "Undefined initialization levels used.")
+ k_object_assignment_area : { _k_object_assignment_list_start = .; KEEP(*(SORT_BY_NAME(._k_object_assignment.static.*))); _k_object_assignment_list_end = .;; } > FLASH
  app_shmem_regions : ALIGN_WITH_INPUT
  {
   __app_shmem_regions_start = .;
@@ -219,6 +226,8 @@ ztest :
   KEEP (*(.init_array .ctors))
   __zephyr_init_array_end = .;
  } > FLASH
+ ASSERT(__zephyr_init_array_start == __zephyr_init_array_end,
+        "GNU-style constructors required but STATIC_INIT_GNU not enabled")
  bt_l2cap_fixed_chan_area : { _bt_l2cap_fixed_chan_list_start = .; KEEP(*(SORT_BY_NAME(._bt_l2cap_fixed_chan.static.*))); _bt_l2cap_fixed_chan_list_end = .;; } > FLASH
  bt_gatt_service_static_area : { _bt_gatt_service_static_list_start = .; KEEP(*(SORT_BY_NAME(._bt_gatt_service_static.static.*))); _bt_gatt_service_static_list_end = .;; } > FLASH
  log_strings_area : { _log_strings_list_start = .; KEEP(*(SORT_BY_NAME(._log_strings.static.*))); _log_strings_list_end = .;; } > FLASH
@@ -270,10 +279,6 @@ ztest :
  *(.gnu.linkonce.r.*)
  . = ALIGN(4);
  } > FLASH
- .gcc_except_table : ONLY_IF_RO
- {
- *(.gcc_except_table .gcc_except_table.*)
- } > FLASH
  PROVIDE(__eh_frame_start = 0);
  PROVIDE(__eh_frame_end = 0);
  PROVIDE(__eh_frame_hdr_start = 0);
@@ -294,13 +299,6 @@ ztest :
  . = 0x20000000;
  . = ALIGN(_region_min_align);
  _image_ram_start = .;
-_RTT_SECTION_NAME (NOLOAD) : ALIGN_WITH_INPUT
-{
-__rtt_buff_data_start = .;
-*(".rtt_buff_data")
-__rtt_buff_data_end = ALIGN(4);
-} > RAM AT > RAM
-__rtt_buff_data_size = __rtt_buff_data_end - __rtt_buff_data_start;
 .ramfunc : ALIGN_WITH_INPUT
 {
  __ramfunc_region_start = .;
@@ -313,6 +311,37 @@ __rtt_buff_data_size = __rtt_buff_data_end - __rtt_buff_data_start;
 } > RAM AT > FLASH
 __ramfunc_size = __ramfunc_end - __ramfunc_start;
 __ramfunc_load_start = LOADADDR(.ramfunc);
+        app_smem :
+        {
+            . = ALIGN(_region_min_align);;
+            _app_smem_start = .;
+            . = ALIGN(_region_min_align);
+            z_data_smem_z_libc_partition_part_start = .;
+            KEEP(*(data_smem_z_libc_partition_data*))
+            "*libc.a:*"(.data .data.* .sdata .sdata.*)
+            z_data_smem_z_libc_partition_bss_start = .;
+            KEEP(*(data_smem_z_libc_partition_bss*))
+            "*libc.a:*"(.bss .bss.* .sbss .sbss.* COMMON COMMON.*)
+            z_data_smem_z_libc_partition_bss_end = .;
+            . = ALIGN(_region_min_align);
+            z_data_smem_z_libc_partition_part_end = .;
+            . = ALIGN(_region_min_align);
+            z_data_smem_z_malloc_partition_part_start = .;
+            KEEP(*(data_smem_z_malloc_partition_data*))
+            z_data_smem_z_malloc_partition_bss_start = .;
+            KEEP(*(data_smem_z_malloc_partition_bss*))
+            z_data_smem_z_malloc_partition_bss_end = .;
+            . = ALIGN(_region_min_align);
+            z_data_smem_z_malloc_partition_part_end = .;
+            . = ALIGN(_region_min_align);;
+            _app_smem_end = .;
+        } > RAM AT > FLASH
+        z_data_smem_z_libc_partition_part_size = z_data_smem_z_libc_partition_part_end - z_data_smem_z_libc_partition_part_start;
+        z_data_smem_z_libc_partition_bss_size = z_data_smem_z_libc_partition_bss_end - z_data_smem_z_libc_partition_bss_start;
+        z_data_smem_z_malloc_partition_part_size = z_data_smem_z_malloc_partition_part_end - z_data_smem_z_malloc_partition_part_start;
+        z_data_smem_z_malloc_partition_bss_size = z_data_smem_z_malloc_partition_bss_end - z_data_smem_z_malloc_partition_bss_start;
+ _app_smem_size = _app_smem_end - _app_smem_start;
+ _app_smem_rom_start = LOADADDR(app_smem);
    
     datas : ALIGN_WITH_INPUT
  {
@@ -338,6 +367,7 @@ __ramfunc_load_start = LOADADDR(.ramfunc);
  log_mpsc_pbuf_area : ALIGN_WITH_INPUT { _log_mpsc_pbuf_list_start = .; *(SORT_BY_NAME(._log_mpsc_pbuf.static.*)); _log_mpsc_pbuf_list_end = .;; } > RAM AT > FLASH
  log_msg_ptr_area : ALIGN_WITH_INPUT { _log_msg_ptr_list_start = .; KEEP(*(SORT_BY_NAME(._log_msg_ptr.static.*))); _log_msg_ptr_list_end = .;; } > RAM AT > FLASH
  log_dynamic_area : ALIGN_WITH_INPUT { _log_dynamic_list_start = .; KEEP(*(SORT_BY_NAME(._log_dynamic.static.*))); _log_dynamic_list_end = .;; } > RAM AT > FLASH
+ _static_kernel_objects_begin = .;
  k_timer_area : ALIGN_WITH_INPUT { _k_timer_list_start = .; *(SORT_BY_NAME(._k_timer.static.*)); _k_timer_list_end = .;; } > RAM AT > FLASH
  k_mem_slab_area : ALIGN_WITH_INPUT { _k_mem_slab_list_start = .; *(SORT_BY_NAME(._k_mem_slab.static.*)); _k_mem_slab_list_end = .;; } > RAM AT > FLASH
  k_heap_area : ALIGN_WITH_INPUT { _k_heap_list_start = .; *(SORT_BY_NAME(._k_heap.static.*)); _k_heap_list_end = .;; } > RAM AT > FLASH
@@ -354,10 +384,11 @@ __ramfunc_load_start = LOADADDR(.ramfunc);
  k_condvar_area : ALIGN_WITH_INPUT { _k_condvar_list_start = .; *(SORT_BY_NAME(._k_condvar.static.*)); _k_condvar_list_end = .;; } > RAM AT > FLASH
  sys_mem_blocks_ptr_area : ALIGN_WITH_INPUT { _sys_mem_blocks_ptr_list_start = .; *(SORT_BY_NAME(._sys_mem_blocks_ptr.static.*)); _sys_mem_blocks_ptr_list_end = .;; } > RAM AT > FLASH
  net_buf_pool_area : ALIGN_WITH_INPUT { _net_buf_pool_list_start = .; KEEP(*(SORT_BY_NAME(._net_buf_pool.static.*))); _net_buf_pool_list_end = .;; } > RAM AT > FLASH
- .gcc_except_table : ALIGN_WITH_INPUT
+ _static_kernel_objects_end = .;
+ z_kobject_data_begin = .;
+ kobject_data : ALIGN_WITH_INPUT
  {
- *(.gcc_except_table .gcc_except_table.*)
- } > RAM AT > FLASH
+        } > RAM AT > FLASH
     __data_region_end = .;
 PROVIDE(soc_reset_hook = SystemInit);
 .intList :
@@ -427,7 +458,15 @@ noinit (NOLOAD) :
 {
         *(.noinit)
         *(".noinit.*")
+ z_user_stacks_start = .;
+ *(.user_stacks*)
+ z_user_stacks_end = .;
 } > RAM AT > RAM
+ priv_stacks_noinit (NOLOAD) : ALIGN_WITH_INPUT
+ {
+ z_priv_stacks_ram_start = .;
+ z_priv_stacks_ram_end = .;
+ } > RAM AT > FLASH
     __kernel_ram_end = 0x20000000 + (448 * 1K);
     __kernel_ram_size = __kernel_ram_end - __kernel_ram_start;
     .last_ram_section (NOLOAD) :

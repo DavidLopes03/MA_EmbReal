@@ -389,6 +389,17 @@
     null
   ],
   [
+    "CONFIG_MAX_DOMAIN_PARTITIONS",
+    "y",
+    "int",
+    "16",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig.mem_domain",
+      10
+    ]
+  ],
+  [
     "CONFIG_ZERO_LATENCY_IRQS",
     "y",
     "bool",
@@ -593,8 +604,8 @@
     "y",
     "assign",
     [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      10
+      "/home/david/dev/MA_EmbReal/semaphores/prj.conf",
+      6
     ]
   ],
   [
@@ -668,19 +679,22 @@
     "CONFIG_ASSERT",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "assign",
+    [
+      "/home/david/dev/MA_EmbReal/semaphores/prj.conf",
+      3
+    ]
   ],
   [
     "CONFIG_LOG_PROCESS_THREAD_STACK_SIZE",
     "y",
     "int",
-    "768",
+    "2048",
     "default",
     [
       "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.processing",
-      91
+      90
     ]
   ],
   [
@@ -811,17 +825,6 @@
     ]
   ],
   [
-    "CONFIG_ISR_TABLES_LOCAL_DECLARATION_SUPPORTED",
-    "n",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
-      475
-    ]
-  ],
-  [
     "CONFIG_BOOTLOADER_MCUBOOT",
     "y",
     "bool",
@@ -868,14 +871,14 @@
     null
   ],
   [
-    "CONFIG_LINKER_USE_RELAX",
+    "CONFIG_PRIVILEGED_STACK_SIZE",
     "y",
-    "bool",
-    "y",
+    "int",
+    "1024",
     "default",
     [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/Kconfig.zephyr",
-      318
+      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
+      344
     ]
   ],
   [
@@ -961,6 +964,17 @@
     [
       "/home/david/dev/MA_EmbReal/build/Kconfig/Kconfig.dts",
       1318
+    ]
+  ],
+  [
+    "CONFIG_DT_HAS_BOSCH_BME280_ENABLED",
+    "n",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/build/Kconfig/Kconfig.dts",
+      1853
     ]
   ],
   [
@@ -1514,33 +1528,11 @@
     "CONFIG_USE_ZPP_LIB",
     "y",
     "bool",
-    "y",
+    "n",
     "assign",
     [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      7
-    ]
-  ],
-  [
-    "CONFIG_ZPP_THREAD_POOL_SIZE",
-    "y",
-    "int",
-    "2",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zpp_lib/zephyr/Kconfig",
-      12
-    ]
-  ],
-  [
-    "CONFIG_ZPP_THREAD_STACK_SIZE",
-    "y",
-    "int",
-    "1024",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zpp_lib/zephyr/Kconfig",
-      21
+      "/home/david/dev/MA_EmbReal/semaphores/prj.conf",
+      10
     ]
   ],
   [
@@ -2408,212 +2400,6 @@
   ],
   [
     "CONFIG_USE_SEGGER_RTT",
-    "y",
-    "bool",
-    "y",
-    "select",
-    [
-      "SEGGER_SYSTEMVIEW && <choice TRACING_FORMAT_CHOICE>"
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_CUSTOM_LOCKING",
-    "y",
-    "bool",
-    "y",
-    "select",
-    [
-      "LOG_BACKEND_RTT && USE_SEGGER_RTT && !LOG_FRONTEND_ONLY && !LOG_MODE_MINIMAL && LOG",
-      "SEGGER_SYSTEMVIEW && <choice TRACING_FORMAT_CHOICE>"
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_CB_ALIGNMENT",
-    "y",
-    "int",
-    "16",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      30
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MAX_NUM_UP_BUFFERS",
-    "y",
-    "int",
-    "3",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      38
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MAX_NUM_DOWN_BUFFERS",
-    "y",
-    "int",
-    "3",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      42
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_BUFFER_SIZE_UP",
-    "y",
-    "int",
-    "1024",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      46
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_BUFFER_SIZE_DOWN",
-    "y",
-    "int",
-    "16",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      50
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_PRINTF_BUFFER_SIZE",
-    "y",
-    "int",
-    "64",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      54
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MODE_NO_BLOCK_SKIP",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      58
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MODE_NO_BLOCK_TRIM",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MODE",
-    "n",
-    "int",
-    "0",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      75
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_MEMCPY_USE_BYTELOOP",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_SECTION_NONE",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_SECTION_DTCM",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_SECTION_CCM",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_SECTION_CUSTOM",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      82
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_SECTION_CUSTOM_DTS_REGION",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_SECTION_CUSTOM_NAME",
-    "y",
-    "string",
-    ".rtt_buff_data",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      109
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_INIT_MODE_ALWAYS",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_RTT_INIT_MODE_STRONG_CHECK",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/modules/segger/Kconfig",
-      118
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_RTT_INIT_MODE_WEAK_CHECK",
     "y",
     "bool",
     null,
@@ -3631,6 +3417,17 @@
     ]
   ],
   [
+    "CONFIG_KOBJECT_TEXT_AREA",
+    "y",
+    "int",
+    "256",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
+      359
+    ]
+  ],
+  [
     "CONFIG_ARM_MPU_REGION_MIN_ALIGN_AND_SIZE",
     "n",
     "int",
@@ -4218,9 +4015,12 @@
     "CONFIG_USERSPACE",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "assign",
+    [
+      "/home/david/dev/MA_EmbReal/semaphores/prj.conf",
+      2
+    ]
   ],
   [
     "CONFIG_NOINIT_SNIPPET_FIRST",
@@ -4229,6 +4029,28 @@
     null,
     "unset",
     null
+  ],
+  [
+    "CONFIG_KOBJECT_DATA_AREA_RESERVE_EXTRA_PERCENT",
+    "y",
+    "int",
+    "100",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
+      366
+    ]
+  ],
+  [
+    "CONFIG_KOBJECT_RODATA_AREA_EXTRA_BYTES",
+    "y",
+    "int",
+    "16",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
+      380
+    ]
   ],
   [
     "CONFIG_GEN_PRIV_STACKS",
@@ -4249,7 +4071,18 @@
     null
   ],
   [
-    "CONFIG_FRAME_POINTER",
+    "CONFIG_MAX_THREAD_BYTES",
+    "y",
+    "int",
+    "2",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
+      413
+    ]
+  ],
+  [
+    "CONFIG_DYNAMIC_OBJECTS",
     "y",
     "bool",
     null,
@@ -4257,7 +4090,7 @@
     null
   ],
   [
-    "CONFIG_ISR_TABLES_LOCAL_DECLARATION",
+    "CONFIG_FRAME_POINTER",
     "y",
     "bool",
     null,
@@ -4617,12 +4450,9 @@
     "CONFIG_MPU_GAP_FILLING",
     "y",
     "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/arch/Kconfig",
-      959
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_SRAM_REGION_PERMISSIONS",
@@ -4683,8 +4513,8 @@
     "CONFIG_KERNEL_LOG_LEVEL_INF",
     "y",
     "bool",
-    "y",
-    "assign",
+    null,
+    "unset",
     null
   ],
   [
@@ -4699,9 +4529,12 @@
     "CONFIG_KERNEL_LOG_LEVEL_DEFAULT",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.template.log_config",
+      5
+    ]
   ],
   [
     "CONFIG_KERNEL_LOG_LEVEL",
@@ -4711,7 +4544,7 @@
     "default",
     [
       "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.template.log_config",
-      34
+      36
     ]
   ],
   [
@@ -4785,7 +4618,8 @@
     "select",
     [
       "BUILTIN_STACK_GUARD && CPU_CORTEX_M_HAS_SPLIM && ARM",
-      "ARM_MPU && CPU_HAS_MPU"
+      "ARM_MPU && CPU_HAS_MPU",
+      "USERSPACE && ARCH_HAS_USERSPACE && RUNTIME_ERROR_CHECKS && SRAM_REGION_PERMISSIONS"
     ]
   ],
   [
@@ -4943,42 +4777,17 @@
     "CONFIG_THREAD_MONITOR",
     "y",
     "bool",
-    "y",
-    "select",
-    [
-      "SEGGER_SYSTEMVIEW && <choice TRACING_FORMAT_CHOICE>"
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_THREAD_NAME",
     "y",
     "bool",
-    "y",
-    "select",
-    [
-      "USE_ZPP_LIB"
-    ]
-  ],
-  [
-    "CONFIG_THREAD_MAX_NAME_LEN",
-    "y",
-    "int",
-    "32",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig",
-      506
-    ]
-  ],
-  [
-    "CONFIG_INSTRUMENT_THREAD_SWITCHING",
-    "n",
-    "bool",
-    "y",
-    "select",
-    [
-      "TRACING"
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_THREAD_RUNTIME_STATS",
@@ -5027,11 +4836,11 @@
     "CONFIG_SYSTEM_WORKQUEUE_WORK_TIMEOUT_MS",
     "y",
     "int",
-    "0",
+    "5000",
     "default",
     [
       "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig",
-      614
+      613
     ]
   ],
   [
@@ -5096,9 +4905,12 @@
     "CONFIG_MEM_SLAB_POINTER_VALIDATE",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig",
+      713
+    ]
   ],
   [
     "CONFIG_MEM_SLAB_TRACE_MAX_UTILIZATION",
@@ -5123,11 +4935,9 @@
     "CONFIG_EVENTS",
     "y",
     "bool",
-    "y",
-    "select",
-    [
-      "USE_ZPP_LIB"
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_HEAP_MEM_POOL_SIZE",
@@ -5178,6 +4988,25 @@
       "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig",
       863
     ]
+  ],
+  [
+    "CONFIG_EXECUTE_XOR_WRITE",
+    "y",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig",
+      968
+    ]
+  ],
+  [
+    "CONFIG_BOUNDS_CHECK_BYPASS_MITIGATION",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_ARCH_MEM_DOMAIN_SUPPORTS_ISOLATED_STACKS",
@@ -5243,12 +5072,9 @@
     "CONFIG_STATIC_INIT_GNU",
     "y",
     "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/kernel/Kconfig",
-      1101
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_BOOTARGS",
@@ -5712,14 +5538,6 @@
   ],
   [
     "CONFIG_RAM_CONSOLE",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_RTT_CONSOLE",
     "y",
     "bool",
     null,
@@ -6968,11 +6786,9 @@
     "CONFIG_REQUIRES_FULL_LIBC",
     "y",
     "bool",
-    "y",
-    "select",
-    [
-      "REQUIRES_FULL_LIBCPP && CPP"
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_REQUIRES_FLOAT_PRINTF",
@@ -7033,6 +6849,14 @@
       "/home/david/dev/MA_EmbReal/deps/zephyr/lib/libc/Kconfig",
       58
     ]
+  ],
+  [
+    "CONFIG_MINIMAL_LIBC",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_PICOLIBC",
@@ -7195,154 +7019,13 @@
     "y",
     "select",
     [
+      "THREAD_LOCAL_STORAGE && CPU_CORTEX_M && USERSPACE && ARCH_HAS_THREAD_LOCAL_STORAGE && TOOLCHAIN_SUPPORTS_THREAD_LOCAL_STORAGE",
       "PICOLIBC && PICOLIBC_SUPPORTED && <choice LIBC_IMPLEMENTATION>",
       "COMMON_LIBC_MALLOC && COMMON_LIBC_MALLOC_ARENA_SIZE != 0"
     ]
   ],
   [
     "CONFIG_CPP",
-    "y",
-    "bool",
-    "y",
-    "assign",
-    [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      2
-    ]
-  ],
-  [
-    "CONFIG_STD_CPP_VERSION",
-    "n",
-    "int",
-    "201703",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/lib/cpp/Kconfig",
-      20
-    ]
-  ],
-  [
-    "CONFIG_STD_CPP98",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP11",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP14",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP17",
-    "y",
-    "bool",
-    "y",
-    "assign",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP2A",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP20",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP2B",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_STD_CPP23",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_REQUIRES_FULL_LIBCPP",
-    "y",
-    "bool",
-    "y",
-    "assign",
-    [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      3
-    ]
-  ],
-  [
-    "CONFIG_FULL_LIBCPP_SUPPORTED",
-    "n",
-    "bool",
-    "y",
-    "select",
-    [
-      "GLIBCXX_LIBCPP && (NEWLIB_LIBC || PICOLIBC) && <choice LIBCPP_IMPLEMENTATION>"
-    ]
-  ],
-  [
-    "CONFIG_GLIBCXX_LIBCPP",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/lib/cpp/Kconfig",
-      105
-    ]
-  ],
-  [
-    "CONFIG_EXTERNAL_LIBCPP",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_EXTERNAL_MODULE_LIBCPP",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_CPP_EXCEPTIONS",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_CPP_RTTI",
     "y",
     "bool",
     null,
@@ -7359,6 +7042,14 @@
   ],
   [
     "CONFIG_SYS_HASH_MAP",
+    "y",
+    "bool",
+    null,
+    "unset",
+    null
+  ],
+  [
+    "CONFIG_SYS_HEAP_VALIDATE",
     "y",
     "bool",
     null,
@@ -7933,8 +7624,7 @@
     "y",
     "select",
     [
-      "MULTITHREADING",
-      "TRACING_ASYNC && <choice TRACING_METHOD_CHOICE>"
+      "MULTITHREADING"
     ]
   ],
   [
@@ -8066,12 +7756,9 @@
     "CONFIG_DEBUG",
     "y",
     "bool",
-    "y",
-    "assign",
-    [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      15
-    ]
+    null,
+    "unset",
+    null
   ],
   [
     "CONFIG_UBSAN",
@@ -8090,21 +7777,25 @@
     null
   ],
   [
-    "CONFIG_STACK_SENTINEL",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
     "CONFIG_PRINTK",
     "y",
     "bool",
     "y",
     "select",
     [
-      "BOOT_BANNER"
+      "BOOT_BANNER",
+      "LOG && USERSPACE"
+    ]
+  ],
+  [
+    "CONFIG_PRINTK_BUFFER_SIZE",
+    "y",
+    "int",
+    "32",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/debug/Kconfig",
+      158
     ]
   ],
   [
@@ -8115,6 +7806,28 @@
     "select",
     [
       "BOOT_BANNER"
+    ]
+  ],
+  [
+    "CONFIG_ASSERT_LEVEL",
+    "y",
+    "int",
+    "2",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/debug/Kconfig",
+      188
+    ]
+  ],
+  [
+    "CONFIG_SPIN_VALIDATE",
+    "y",
+    "bool",
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/debug/Kconfig",
+      202
     ]
   ],
   [
@@ -8731,7 +8444,6 @@
     "y",
     "select",
     [
-      "LOG_BACKEND_RTT && USE_SEGGER_RTT && !LOG_FRONTEND_ONLY && !LOG_MODE_MINIMAL && LOG",
       "LOG_BACKEND_UART && UART_CONSOLE && !LOG_FRONTEND_ONLY && !LOG_MODE_MINIMAL && LOG"
     ]
   ],
@@ -8788,126 +8500,6 @@
     null,
     "unset",
     null
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/backends/Kconfig.rtt",
-      7
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_MODE_DROP",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_MODE_BLOCK",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/backends/Kconfig.rtt",
-      22
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_MODE_OVERWRITE",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_OUTPUT_TEXT",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.template.log_format_config",
-      6
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_OUTPUT_DICTIONARY",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_OUTPUT_CUSTOM",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_OUTPUT_DEFAULT",
-    "n",
-    "int",
-    "0",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.template.log_format_config",
-      42
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_OUTPUT_BUFFER_SIZE",
-    "y",
-    "int",
-    "16",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/backends/Kconfig.rtt",
-      60
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_RETRY_CNT",
-    "y",
-    "int",
-    "4",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/backends/Kconfig.rtt",
-      67
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_RETRY_DELAY_MS",
-    "y",
-    "int",
-    "5",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/backends/Kconfig.rtt",
-      74
-    ]
-  ],
-  [
-    "CONFIG_LOG_BACKEND_RTT_BUFFER",
-    "y",
-    "int",
-    "0",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/backends/Kconfig.rtt",
-      87
-    ]
   ],
   [
     "CONFIG_LOG_BACKEND_SWO",
@@ -9090,7 +8682,6 @@
     "y",
     "select",
     [
-      "LOG_BACKEND_RTT_OUTPUT_TEXT && <choice LOG_BACKEND_RTT_OUTPUT>",
       "LOG_BACKEND_UART_OUTPUT_TEXT && <choice LOG_BACKEND_UART_OUTPUT>"
     ]
   ],
@@ -9301,14 +8892,6 @@
     null
   ],
   [
-    "CONFIG_ZTRESS",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
     "CONFIG_TEST",
     "y",
     "bool",
@@ -9353,484 +8936,6 @@
   ],
   [
     "CONFIG_TRACING",
-    "y",
-    "bool",
-    "y",
-    "assign",
-    [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      21
-    ]
-  ],
-  [
-    "CONFIG_TRACING_NONE",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_SYSTEMVIEW",
-    "y",
-    "bool",
-    "y",
-    "assign",
-    null
-  ],
-  [
-    "CONFIG_TRACING_CTF",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_TEST",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_USER",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_SYNC",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_ASYNC",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      79
-    ]
-  ],
-  [
-    "CONFIG_TRACING_THREAD_STACK_SIZE",
-    "y",
-    "int",
-    "1024",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      101
-    ]
-  ],
-  [
-    "CONFIG_TRACING_THREAD_WAIT_THRESHOLD",
-    "y",
-    "int",
-    "100",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      108
-    ]
-  ],
-  [
-    "CONFIG_TRACING_BUFFER_SIZE",
-    "y",
-    "int",
-    "2048",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      116
-    ]
-  ],
-  [
-    "CONFIG_TRACING_PACKET_MAX_SIZE",
-    "y",
-    "int",
-    "32",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      126
-    ]
-  ],
-  [
-    "CONFIG_TRACING_BACKEND_UART",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      132
-    ]
-  ],
-  [
-    "CONFIG_TRACING_BACKEND_RAM",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_BACKEND_NAME",
-    "n",
-    "string",
-    "tracing_backend_uart",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      180
-    ]
-  ],
-  [
-    "CONFIG_TRACING_HANDLE_HOST_CMD",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_CMD_BUFFER_SIZE",
-    "y",
-    "int",
-    "32",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      205
-    ]
-  ],
-  [
-    "CONFIG_TRACING_OBJECT_TRACKING",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_SYSCALL",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      219
-    ]
-  ],
-  [
-    "CONFIG_TRACING_THREAD",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      225
-    ]
-  ],
-  [
-    "CONFIG_TRACING_WORK",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      231
-    ]
-  ],
-  [
-    "CONFIG_TRACING_ISR",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      237
-    ]
-  ],
-  [
-    "CONFIG_TRACING_SEMAPHORE",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      244
-    ]
-  ],
-  [
-    "CONFIG_TRACING_MUTEX",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      250
-    ]
-  ],
-  [
-    "CONFIG_TRACING_CONDVAR",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      256
-    ]
-  ],
-  [
-    "CONFIG_TRACING_QUEUE",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      262
-    ]
-  ],
-  [
-    "CONFIG_TRACING_FIFO",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      268
-    ]
-  ],
-  [
-    "CONFIG_TRACING_LIFO",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      274
-    ]
-  ],
-  [
-    "CONFIG_TRACING_STACK",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      280
-    ]
-  ],
-  [
-    "CONFIG_TRACING_MESSAGE_QUEUE",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      286
-    ]
-  ],
-  [
-    "CONFIG_TRACING_MAILBOX",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      292
-    ]
-  ],
-  [
-    "CONFIG_TRACING_PIPE",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      298
-    ]
-  ],
-  [
-    "CONFIG_TRACING_HEAP",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      304
-    ]
-  ],
-  [
-    "CONFIG_TRACING_MEMORY_SLAB",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      310
-    ]
-  ],
-  [
-    "CONFIG_TRACING_TIMER",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      316
-    ]
-  ],
-  [
-    "CONFIG_TRACING_EVENT",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      322
-    ]
-  ],
-  [
-    "CONFIG_TRACING_POLLING",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      328
-    ]
-  ],
-  [
-    "CONFIG_TRACING_PM",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      334
-    ]
-  ],
-  [
-    "CONFIG_TRACING_NETWORKING",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_GPIO",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_TRACING_IDLE",
-    "y",
-    "bool",
-    "y",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/Kconfig",
-      367
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_SYSTEMVIEW_BOOT_ENABLE",
-    "y",
-    "bool",
-    "y",
-    "assign",
-    [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      23
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_SYSVIEW_RTT_BUFFER_SIZE",
-    "y",
-    "int",
-    "4096",
-    "assign",
-    [
-      "/home/david/dev/MA_EmbReal/blinky/prj.conf",
-      26
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_SYSVIEW_RTT_CHANNEL",
-    "y",
-    "int",
-    "0",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/sysview/Kconfig",
-      15
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_SYSVIEW_APP_NAME",
-    "y",
-    "string",
-    "ZephyrSysView",
-    "default",
-    [
-      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/tracing/sysview/Kconfig",
-      19
-    ]
-  ],
-  [
-    "CONFIG_SEGGER_SYSVIEW_POST_MORTEM_MODE",
-    "y",
-    "bool",
-    null,
-    "unset",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_SYSVIEW_SECTION_NONE",
-    "y",
-    "bool",
-    "y",
-    "default",
-    null
-  ],
-  [
-    "CONFIG_SEGGER_SYSVIEW_SECTION_DTCM",
     "y",
     "bool",
     null,
@@ -10066,6 +9171,16 @@
     ]
   ],
   [
+    "CONFIG_LINKER_USE_NO_RELAX",
+    "n",
+    "bool",
+    "y",
+    "select",
+    [
+      "USERSPACE && ARCH_HAS_USERSPACE && RUNTIME_ERROR_CHECKS && SRAM_REGION_PERMISSIONS"
+    ]
+  ],
+  [
     "CONFIG_LINKER_ITERABLE_SUBALIGN",
     "n",
     "int",
@@ -10176,9 +9291,12 @@
     "CONFIG_SIZE_OPTIMIZATIONS",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/Kconfig.zephyr",
+      484
+    ]
   ],
   [
     "CONFIG_SIZE_OPTIMIZATIONS_AGGRESSIVE",
@@ -10200,8 +9318,8 @@
     "CONFIG_DEBUG_OPTIMIZATIONS",
     "y",
     "bool",
-    "y",
-    "assign",
+    null,
+    "unset",
     null
   ],
   [
@@ -10618,27 +9736,30 @@
     "CONFIG_APP_LOG_LEVEL_DBG",
     "y",
     "bool",
-    "y",
-    "assign",
+    null,
+    "unset",
     null
   ],
   [
     "CONFIG_APP_LOG_LEVEL_DEFAULT",
     "y",
     "bool",
-    null,
-    "unset",
-    null
+    "y",
+    "default",
+    [
+      "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.template.log_config",
+      5
+    ]
   ],
   [
     "CONFIG_APP_LOG_LEVEL",
     "n",
     "int",
-    "4",
+    "3",
     "default",
     [
       "/home/david/dev/MA_EmbReal/deps/zephyr/subsys/logging/Kconfig.template.log_config",
-      35
+      36
     ]
   ]
 ]

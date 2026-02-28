@@ -69,14 +69,17 @@ linker.cmd: \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-rodata.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/../arch/arm/core/swi_tables.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/kobject-rom.ld \
+ /home/david/dev/MA_EmbReal/build/zephyr/include/generated/zephyr/linker-kobject-prebuilt-rodata.h \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/cplusplus-rom.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-ram-sections.ld \
- /home/david/dev/MA_EmbReal/deps/zephyr/include/../modules/segger/segger_rtt.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/../arch/common/ramfunc.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-ramfunc-section.ld \
+ /home/david/dev/MA_EmbReal/build/zephyr/include/generated/app_smem.ld \
+ /home/david/dev/MA_EmbReal/build/zephyr/include/generated/app_smem_aligned.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-rwdata.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/common-ram.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/kobject-data.ld \
+ /home/david/dev/MA_EmbReal/build/zephyr/include/generated/zephyr/linker-kobject-prebuilt-data.h \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/cplusplus-ram.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-data-sections.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-sections.ld \
@@ -86,4 +89,5 @@ linker.cmd: \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/common-noinit.ld \
  /home/david/dev/MA_EmbReal/build/zephyr/include/generated/snippets-noinit.ld \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/kobject-priv-stacks.ld \
+ /home/david/dev/MA_EmbReal/build/zephyr/include/generated/zephyr/linker-kobject-prebuilt-priv-stacks.h \
  /home/david/dev/MA_EmbReal/deps/zephyr/include/zephyr/linker/ram-end.ld

@@ -11,6 +11,8 @@
 
 #include "SEGGER_SYSVIEW.h"
 
+#include <zephyr/sys/printk.h>
+
 LOG_MODULE_REGISTER(blinky, CONFIG_APP_LOG_LEVEL);
 void blink() {
     zpp_lib::DigitalOut led(zpp_lib::DigitalOut::PinName::LED0);
@@ -28,6 +30,7 @@ void blink() {
 
 
 int main(void) {
+  printk("Kconfig verification\n");
   LOG_DBG("Running on board %s", CONFIG_BOARD_TARGET);
   LOG_DBG("Starting thread");
   zpp_lib::Thread thread;
