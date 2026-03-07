@@ -27,7 +27,8 @@
 LOG_MODULE_REGISTER(blinky, CONFIG_APP_LOG_LEVEL);
 void blink() {
     zpp_lib::DigitalOut led(zpp_lib::DigitalOut::PinName::LED0);
-    using std::literals::chrono_literals::operator""ms;;
+    using std::literals::chrono_literals::operator""ms;
+
     static std::chrono::milliseconds blinkInterval = 1000ms;
 
     while (true) {
