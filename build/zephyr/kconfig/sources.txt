@@ -1,3 +1,4 @@
+/home/david/dev/MA_EmbReal/blinky/Kconfig
 /home/david/dev/MA_EmbReal/build/Kconfig/Kconfig.dts
 /home/david/dev/MA_EmbReal/build/Kconfig/Kconfig.modules
 /home/david/dev/MA_EmbReal/build/Kconfig/arch/Kconfig
@@ -4183,5 +4184,4 @@
 /home/david/dev/MA_EmbReal/deps/zephyr/subsys/usb/usb_c/Kconfig
 /home/david/dev/MA_EmbReal/deps/zephyr/subsys/zbus/Kconfig
 /home/david/dev/MA_EmbReal/deps/zpp_lib/zephyr/Kconfig
-/home/david/dev/MA_EmbReal/semaphores/Kconfig
 /home/david/zephyr-sdk-0.17.0/cmake/zephyr/Kconfig

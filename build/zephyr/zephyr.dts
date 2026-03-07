@@ -303,17 +303,11 @@
 				easydma-maxcnt-bits = < 0x10 >; /* in deps/zephyr/dts/arm/nordic/nrf5340_cpuapp_peripherals.dtsi:161 */
 				zephyr,pm-device-runtime-auto;  /* in deps/zephyr/dts/arm/nordic/nrf5340_cpuapp_peripherals.dtsi:163 */
 				compatible = "nordic,nrf-twim"; /* in deps/zephyr/boards/nordic/nrf5340dk/nrf5340_cpuapp_common.dtsi:95 */
+				status = "okay";                /* in deps/zephyr/boards/nordic/nrf5340dk/nrf5340_cpuapp_common.dtsi:96 */
 				pinctrl-0 = < &i2c1_default >;  /* in deps/zephyr/boards/nordic/nrf5340dk/nrf5340_cpuapp_common.dtsi:97 */
 				pinctrl-1 = < &i2c1_sleep >;    /* in deps/zephyr/boards/nordic/nrf5340dk/nrf5340_cpuapp_common.dtsi:98 */
 				pinctrl-names = "default",
 				                "sleep";        /* in deps/zephyr/boards/nordic/nrf5340dk/nrf5340_cpuapp_common.dtsi:99 */
-				status = "okay";                /* in semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay:2 */
-
-				/* node '/soc/peripheral@50000000/i2c@9000/bme280@77' defined in semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay:3 */
-				bme280@77 {
-					compatible = "bosch,bme280"; /* in semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay:4 */
-					reg = < 0x77 >;              /* in semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay:5 */
-				};
 			};
 
 			/* node '/soc/peripheral@50000000/spi@9000' defined in deps/zephyr/dts/arm/nordic/nrf5340_cpuapp_peripherals.dtsi:166 */

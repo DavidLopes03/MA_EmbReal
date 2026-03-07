@@ -1,4 +1,4 @@
-# Install script for directory: /home/david/dev/MA_EmbReal/semaphores
+# Install script for directory: /home/david/dev/MA_EmbReal/blinky
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

@@ -36,5 +36,4 @@ empty_file.o: /home/david/dev/MA_EmbReal/deps/zephyr/misc/empty_file.c \
  /home/david/dev/MA_EmbReal/deps/zephyr/boards/nordic/nrf5340dk/nrf5340_cpuapp_common-pinctrl.dtsi \
  /home/david/dev/MA_EmbReal/deps/zephyr/dts/vendor/nordic/nrf5340_cpuapp_partition.dtsi \
  /home/david/dev/MA_EmbReal/deps/zephyr/dts/vendor/nordic/nrf5340_sram_partition.dtsi \
- /home/david/dev/MA_EmbReal/deps/zephyr/dts/vendor/nordic/nrf5340_shared_sram_partition.dtsi \
- /home/david/dev/MA_EmbReal/semaphores/boards/nrf5340dk_nrf5340_cpuapp.overlay
+ /home/david/dev/MA_EmbReal/deps/zephyr/dts/vendor/nordic/nrf5340_shared_sram_partition.dtsi
