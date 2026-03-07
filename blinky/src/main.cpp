@@ -1,3 +1,15 @@
+/**
+******************************************************************************
+* @file        : main.cpp
+* @brief       : blinky LED
+* @author      : David Lopes
+* @date        : 7. March 2026
+******************************************************************************
+* @copyright   : Copyright (c) 2026
+*                HESso/master
+* @attention   : SPDX-License-Identifier: MIT OR Apache-2.0
+******************************************************************************
+*/
 // stl
 #include <chrono>
 
@@ -15,7 +27,7 @@
 LOG_MODULE_REGISTER(blinky, CONFIG_APP_LOG_LEVEL);
 void blink() {
     zpp_lib::DigitalOut led(zpp_lib::DigitalOut::PinName::LED0);
-    using namespace std::literals;
+    using std::literals::chrono_literals::operator""ms;;
     static std::chrono::milliseconds blinkInterval = 1000ms;
 
     while (true) {
